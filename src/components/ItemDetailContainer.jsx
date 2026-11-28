@@ -1,20 +1,23 @@
 import { useEffect, useState } from "react";
 import { getProductById } from "../services/getProductById";
 import ItemDetail from "./ItemDetail";
+import { useParams } from "react-router-dom";
 
-function ItemdetailContainer () {
+function ItemDetailContainer () {
+    const { id } = useParams();
+
     const [product, setProduct] = useState(null);
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        getProductById(1)
+        getProductById(Number(id))
             .then((product) => {
                 setProduct(product);
             })
             .catch((error) => {
                 setError(error.message);
             });
-    }, []);
+    }, [id]);
 
     if (error) {
         return <p>{error}</p>;
@@ -27,4 +30,4 @@ function ItemdetailContainer () {
     return <ItemDetail product={product} />;
 }
 
-export default ItemdetailContainer;
+export default ItemDetailContainer;

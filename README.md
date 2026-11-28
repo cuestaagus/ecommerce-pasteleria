@@ -8,18 +8,21 @@ Proyecto de e-commerce desarrollado con React para una pastelería artesanal.
 - JavaScript
 - Vite
 - CSS
+- React Router DOM
 
 ## Componentes
 
 - Navbar: muestra el nombre de la tienda y las categorías de productos.
 - CartWidget: muestra el icono del carrito y la cantidad de productos.
-- ItemListContainer: muestra un mensaje de bienvenida recibido mediante props y gestiona la carga de productos.
-- ItemList.jsx: recorre la lista de productos.
-- Item.jsx: muestra cada producto.
-- ItemDetailContainer: obtiene el producto mediante una promesa.
+- MainLayout: estructura compartida que mantiene la Navbar visible en todas las rutas.
+- ItemListContainer: gestiona la carga y filtrado de productos.
+- ItemList: recorre la lista de productos.
+- Item: muestra cada producto y permite acceder a su vista de detalle.
+- ItemDetailContainer: obtiene el producto correspondiente mediante su ID.
 - ItemDetail: muestra la información del producto.
 - ItemCount: permite seleccionar cantidades según el stock.
 - getProductById.js: obtiene un producto por su ID.
+- asyncMock.js: contiene los productos de prueba y simula la carga de datos mediante promesas.
 
 ## Evidencias de implementación
 
@@ -37,6 +40,19 @@ Se utilizan `useEffect`, `useState` y `async/await` para cargar los productos si
 Se utiliza `ItemDetailContainer` para obtener un producto específico mediante `getProductById.js`, que devuelve una promesa. Se gestiona la carga y los posibles errores con `useEffect` y `useState`.
 
 `ItemDetail` recibe el producto mediante props y muestra su información. Además, `ItemCount` permite seleccionar la cantidad deseada sin superar el stock disponible.
+
+## Navegación con React Router DOM
+
+Se utiliza BrowserRouter, Routes, Route, Link, NavLink y Outlet para implementar la navegación entre las diferentes vistas.
+
+Las rutas implementadas son:
+
+- /: página principal con el listado de productos.
+- /category/:id: listado de productos filtrados por categoría.
+- /item/:id: vista de detalle de cada producto.
+- *: página NotFound para rutas inexistentes.
+
+Se utiliza useParams para recuperar los parámetros dinámicos de las URL y mostrar el contenido correspondiente.
 
 ## Instalación y ejecución
 

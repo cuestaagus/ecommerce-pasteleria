@@ -1,16 +1,19 @@
+import { NavLink } from "react-router-dom";
+import { categories } from "../mock/asyncMock";
 import CartWidget from "./CartWidget";
 
 function Navbar() {
-    const categorias = ["Tortas", "Cookies", "Alfajores", "Budines"];
     
     return (
         <nav>
             <h2>Miguita 🍪</h2>
             
             <ul>
-                {categorias.map((categoria) => (
+                {categories.map((categoria) => (
                     <li key={categoria}>
-                        <a href="#">{categoria}</a>
+                        <NavLink to={`/category/${categoria.toLowerCase()}`}>
+                        {categoria}
+                        </NavLink>
                     </li>
                 ))}
             </ul>

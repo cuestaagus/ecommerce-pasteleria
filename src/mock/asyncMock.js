@@ -44,7 +44,34 @@ export const products = [
     img: "https://placehold.co/300x200?text=Avena",
     stock: 10,
     description: "Cookies de avena y miel."
-  }
+  },
+  {
+        id: 6,
+        name: "Alfajores de chocolate",
+        price: 5.5,
+        category: "Alfajores",
+        img: "https://placehold.co/300x200?text=Alfajores+Chocolate",
+        stock: 7,
+        description: "Alfajores artesanales bañados en chocolate."
+    },
+    {
+        id: 7,
+        name: "Budín marmolado",
+        price: 7,
+        category: "Budines",
+        img: "https://placehold.co/300x200?text=Budin+Marmolado",
+        stock: 6,
+        description: "Budín casero de vainilla y chocolate."
+    },
+    {
+        id: 8,
+        name: "Torta de ricota",
+        price: 16,
+        category: "Tortas",
+        img: "https://placehold.co/300x200?text=Torta+Ricota",
+        stock: 4,
+        description: "Torta de ricota suave y cremosa."
+    }
 ];
 
 export const getProducts = () => {
@@ -54,3 +81,7 @@ export const getProducts = () => {
         }, 2000);
     });
 };
+
+export const categories = [
+    ...new Set(products.map((product) => product.category))
+];
