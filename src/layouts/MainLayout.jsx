@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom";
 import Navbar from "../components/Navbar";
 
-function MainLayaout () {
+function MainLayout () {
     return (
         <div>
             <Navbar />
@@ -10,4 +10,4 @@ function MainLayaout () {
     );
 }
 
-export default MainLayaout;
+export default MainLayout;

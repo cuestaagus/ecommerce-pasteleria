@@ -1,6 +1,12 @@
 import ItemCount from "./ItemCount";
+import { useCart } from "../context/CartContext";
 
 function ItemDetail({ product}) {
+    const {addItem } = useCart();
+    const handleAddToCart = (quantity) => {
+        addItem(product, quantity);
+    };
+
     return (
         <div className="item-detail">
             <div className="item-detail-image">
@@ -18,7 +24,10 @@ function ItemDetail({ product}) {
 
                 <p>Disponibles: {product.stock} unidades</p>
 
-                <ItemCount stock={product.stock} />
+                <ItemCount
+                    stock={product.stock} 
+                    onAdd={handleAddToCart}
+                />
             </div>
 
         </div>

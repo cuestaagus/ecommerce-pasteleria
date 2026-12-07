@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function ItemCount({ stock }) {
+function ItemCount({ stock, onAdd }) {
     const [count, setCount] = useState(Math.min(1, stock));
 
     const handleAdd = () => {
@@ -25,6 +25,10 @@ function ItemCount({ stock }) {
 
             <button onClick={handleAdd} disabled={count >= stock}>
                 +
+            </button>
+
+            <button onClick={() => onAdd(count)} disabled={count === 0}>
+                Agregar 
             </button>
         </div>
     );

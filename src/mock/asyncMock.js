@@ -74,14 +74,6 @@ export const products = [
     }
 ];
 
-export const getProducts = () => {
-    return new Promise((resolve) => {
-        setTimeout(() => {
-            resolve(products);
-        }, 2000);
-    });
-};
-
 export const categories = [
     ...new Set(products.map((product) => product.category))
 ];

@@ -1,5 +1,13 @@
 import { products } from "../mock/asyncMock";
 
+export const getProducts = () => {
+    return new Promise((resolve) => {
+        setTimeout(() => {
+            resolve(products);
+        }, 2000);
+    });
+};
+
 export const getProductById = (productId) => {
     return new Promise((resolve, reject) => {
         setTimeout(() => {
@@ -12,6 +20,7 @@ export const getProductById = (productId) => {
             } else {
                 reject(new Error("Producto no encontrado"));
             }
+
         }, 500);
     });
-}
+};

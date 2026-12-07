@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { getProducts } from "../mock/asyncMock";
+import { getProducts } from "../services/products";
 import ItemList from "./ItemList";
 
 function ItemListContainer(props) {
     const { id } = useParams();
 
     const [items, setItems] = useState([]);
-    
+
     useEffect(() => {
         const fetchProducts = async () => {
             const products = await getProducts();

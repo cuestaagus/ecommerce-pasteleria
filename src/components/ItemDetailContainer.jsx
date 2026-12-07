@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getProductById } from "../services/getProductById";
+import { getProductById } from "../services/products";
 import ItemDetail from "./ItemDetail";
 import { useParams } from "react-router-dom";
 
@@ -24,7 +24,7 @@ function ItemDetailContainer () {
     }
 
     if (!product) {
-        return <p>Cargando prodcuto...</p>;
+        return <p>Cargando producto...</p>;
     }
 
     return <ItemDetail product={product} />;
