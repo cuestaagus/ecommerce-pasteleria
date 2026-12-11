@@ -108,6 +108,53 @@ Las reglas de seguridad permiten la lectura pública de productos, pero bloquean
 
 La colección `orders` permite crear pedidos a usuarios autenticados, consultar únicamente los pedidos propios y bloquea su modificación y eliminación.
 
+
+### Estructura de las colecciones
+
+**Colección `products`**
+
+Cada documento representa un producto e incluye los siguientes campos:
+
+```json
+{
+  "name": "Cookies con chips",
+  "description": "Cookies artesanales con chips de chocolate.",
+  "price": 4.5,
+  "img": "URL de la imagen",
+  "category": "Cookies",
+  "stock": 12
+}
+```
+
+**Colección `orders`**
+
+Cada documento representa una compra realizada por un usuario autenticado.
+
+```json
+{
+  "userId": "ID del usuario autenticado",
+  "buyer": {
+    "name": "Nombre del comprador",
+    "email": "correo@ejemplo.com",
+    "phone": "123456789",
+    "address": "Dirección de entrega"
+  },
+  "items": [
+    {
+      "id": "1",
+      "name": "Cookies con chips",
+      "price": 4.5,
+      "quantity": 2
+    }
+  ],
+  "total": 9,
+  "date": "Timestamp generado mediante serverTimestamp()"
+}
+```
+
+Los ejemplos son ilustrativos y no contienen información real de usuarios.
+
+
 ## Instalación y ejecución
 
 1. Clonar el repositorio:

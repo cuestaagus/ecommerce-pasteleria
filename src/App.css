@@ -25,6 +25,7 @@ body {
 /* NAVBAR */
 
 .navbar {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -53,6 +54,10 @@ body {
 /* CATEGORIAS */
 
 .navbar-categories {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 4px);
+  transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
   gap: 30px;
@@ -693,4 +698,74 @@ body {
   font-weight: 500;
   line-height: 1;
   color: var(--chocolate);
+}
+/* MENSAJES DEL CATÁLOGO */
+
+.catalog-message {
+  padding: 35px 20px;
+  text-align: center;
+  color: var(--chocolate);
+  font-size: 15px;
+}
+
+.catalog-error {
+  color: #b33b35;
+}
+/* NAVBAR RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 18px 25px;
+  }
+
+  .navbar-categories {
+    position: static;
+    transform: none;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    order: 3;
+  }
+
+  .navbar-actions {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .navbar-brand {
+    font-size: 27px;
+  }
+
+  .navbar-categories {
+    gap: 16px;
+  }
+
+  .navbar-actions {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .navbar-account {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .navbar-user {
+    font-size: 12px;
+  }
 }

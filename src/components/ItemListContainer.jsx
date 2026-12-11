@@ -8,18 +8,47 @@ function ItemListContainer() {
     const { id } = useParams();
 
     const [items, setItems] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
     useEffect(() => {
-        const fetchProducts = async () => {
-            const category = id
-                ? id.charAt(0).toUpperCase() + id.slice(1)
-                : undefined;
+        let active = true;
 
-            const products = await getProducts(category);
-            setItems(products);
+        const fetchProducts = async () => {
+            setLoading(true);
+            setError("");
+
+            try {
+                const category = id
+                    ? id.charAt(0).toUpperCase() + id.slice(1)
+                    : undefined;
+
+                const products = await getProducts(category);
+
+                if (active) {
+                    setItems(products);
+                }
+
+            } catch (error) {
+                console.error("Error al cargar los productos:", error);
+
+                if (active) {
+                    setError("No se pudieron cargar los productos. Intentá nuevamente.");
+                }
+
+            } finally {
+                if (active) {
+                    setLoading(false);
+                }
+            }
         };
 
         fetchProducts();
+
+        return () => {
+            active = false;
+        };
+
     }, [id]);
 
     return (
@@ -40,7 +69,13 @@ function ItemListContainer() {
                 </h1>
             )}
 
-            <ItemList items={items} />
+            {loading ? (
+                <p className="catalog-message">Cargando productos...</p>
+            ) : error ? (
+                <p className="catalog-message catalog-error">{error}</p>
+            ) : (
+                <ItemList items={items} />
+            )}
         </div>
     );
 }

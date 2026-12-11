@@ -34,8 +34,9 @@ function Navbar() {
                 {user ? (
                     <div className="navbar-account">
                         <span className="navbar-user">
-                            👤 Mi cuenta
+                            {user.email}
                         </span>
+                        
                         <button onClick={logout}>
                             Cerrar sesión
                         </button>
