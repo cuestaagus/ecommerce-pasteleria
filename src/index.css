@@ -1,16 +1,44 @@
-*{
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* Identidad visual de Miguita */
+:root {
+  --crema: #F5EBDD;
+  --chocolate: #633F32;
+  --mostaza: #E6B84C;
+  --frutilla: #D87968;
+  --salvia: #82916A;
+  --menta: #B9D7D0;
+
+  /* Tipografías */
+  --font-titulos: 'Playfair Display', serif;
+  --font-textos: 'DM Sans', sans-serif;
+}
+
+/* Configuración general */
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-} 
+}
 
 body {
-  font-family: Arial, sans-serif;
-  background-color: #fffaf5;
-  color: #3d2b24;
+  font-family: var(--font-textos);
+  background-color: var(--crema);
+  color: var(--chocolate);
 }
 
 img {
   max-width: 100%;
   display: block;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
 }

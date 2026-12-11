@@ -1,15 +1,14 @@
+
 import { useCart } from "../context/CartContext";
 import { Link } from "react-router-dom";
 
-function CartWidget () {
+function CartWidget() {
     const { totalItems } = useCart();
 
     return (
-        <Link to="/cart">
-            <div>
-                <span>🛒</span>
-                <span>{totalItems}</span>
-            </div>
+        <Link to="/cart" className="cart-widget">
+            <span className="cart-icon">🛒</span>
+            <span className="cart-count">{totalItems}</span>
         </Link>
     );
 }

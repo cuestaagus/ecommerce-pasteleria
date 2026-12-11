@@ -1,38 +1,48 @@
+
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { getProducts } from "../services/products";
 import ItemList from "./ItemList";
 
-function ItemListContainer(props) {
+function ItemListContainer() {
     const { id } = useParams();
 
     const [items, setItems] = useState([]);
 
     useEffect(() => {
         const fetchProducts = async () => {
-            const products = await getProducts();
+            const category = id
+                ? id.charAt(0).toUpperCase() + id.slice(1)
+                : undefined;
 
-            if (id) {
-                const filteredProducts = products.filter(
-                    (product) => product.category.toLowerCase() === id
-                );
-
-                setItems(filteredProducts);
-            } else {
-                setItems(products);
-        }
-    };
+            const products = await getProducts(category);
+            setItems(products);
+        };
 
         fetchProducts();
     }, [id]);
 
     return (
         <div>
-            <h1>{props.greeting}</h1>
+            {!id ? (
+                <section className="home-intro">
+                    <p className="home-intro-label">MIGUITA</p>
+
+                    <h1>Algo rico está por pasar.</h1>
+
+                    <p className="home-intro-description">
+                        Te invitamos a disfrutar de algo dulce, en cualquier momento del día.
+                    </p>
+                </section>
+            ) : (
+                <h1 className="category-heading">
+                    {id.charAt(0).toUpperCase() + id.slice(1)}
+                </h1>
+            )}
+
             <ItemList items={items} />
         </div>
     );
 }
 
 export default ItemListContainer;
-

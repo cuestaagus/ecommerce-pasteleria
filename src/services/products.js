@@ -1,26 +1,32 @@
-import { products } from "../mock/asyncMock";
+import { collection, getDocs, doc, getDoc, query, where } from "firebase/firestore";
+import { db } from "../firebase/config";
 
-export const getProducts = () => {
-    return new Promise((resolve) => {
-        setTimeout(() => {
-            resolve(products);
-        }, 2000);
-    });
+export const getProducts = async (category) => {
+    const productsCollection = collection(db, "products");
+
+    const q = category
+        ? query(productsCollection, where("category", "==", category))
+        : productsCollection;
+
+    const snapshot = await getDocs(q);
+
+    return snapshot.docs.map((document) => ({
+        id: document.id,
+        ...document.data()
+    }));
 };
 
-export const getProductById = (productId) => {
-    return new Promise((resolve, reject) => {
-        setTimeout(() => {
-            const product = products.find(
-                (product) => product.id === productId
-            );
+export const getProductById = async (productId) => {
+    const productRef = doc(db, "products", productId);
 
-            if (product) {
-                resolve(product);
-            } else {
-                reject(new Error("Producto no encontrado"));
-            }
+    const snapshot = await getDoc(productRef);
 
-        }, 500);
-    });
+    if (!snapshot.exists()) {
+        throw new Error("Producto no encontrado");
+    }
+
+    return {
+        id: snapshot.id,
+        ...snapshot.data()
+    };
 };

@@ -10,7 +10,7 @@ function ItemDetailContainer () {
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        getProductById(Number(id))
+        getProductById(id)
             .then((product) => {
                 setProduct(product);
             })
